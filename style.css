@@ -1,0 +1,219 @@
+*/* =========================
+   CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f2f2;
+    color: #222;
+}
+
+/* =========================
+   CABEÇALHO
+========================= */
+
+.cabecalho {
+    background-color: #172554;
+    color: white;
+
+    padding: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cabecalho h1 {
+    margin: 0;
+}
+
+.cabecalho-link {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.cabecalho-link:hover,
+.cabecalho-link:focus {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   CONTEÚDO PRINCIPAL
+========================= */
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+h2 {
+    text-align: center;
+    color: #172554;
+}
+
+.instrucao {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+
+/* =========================
+   CARTÕES
+========================= */
+
+.cartoes {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+
+/* Área do cartão */
+
+.cartao {
+    width: 280px;
+    height: 400px;
+
+    perspective: 1000px;
+
+    cursor: pointer;
+}
+
+
+/* Parte interna que gira */
+
+.cartao-interno {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    transition: transform 0.8s;
+
+    transform-style: preserve-3d;
+}
+
+
+/* Gira quando passar o mouse */
+
+.cartao:hover .cartao-interno,
+
+.cartao:focus .cartao-interno {
+    transform: rotateY(180deg);
+}
+
+
+/* =========================
+   FRENTE E VERSO
+========================= */
+
+.cartao-frente,
+.cartao-verso {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 15px;
+
+    backface-visibility: hidden;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+
+/* FRENTE */
+
+.cartao-frente {
+    background-color: white;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cartao-imagem {
+    width: 100%;
+    height: 270px;
+
+    object-fit: cover;
+}
+
+.cartao-frente p {
+    padding: 15px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    text-align: center;
+}
+
+
+/* VERSO */
+
+.cartao-verso {
+    background-color: #172554;
+    color: white;
+
+    padding: 25px;
+
+    transform: rotateY(180deg);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.cartao-verso h3 {
+    color: #facc15;
+
+    font-size: 22px;
+
+    margin-top: 0;
+}
+
+.cartao-verso p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   ACESSIBILIDADE DO FOCO
+========================= */
+
+/*
+   Mostra claramente qual cartão
+   está selecionado pelo teclado.
+*/
+
+.cartao:focus {
+    outline: 4px solid #facc15;
+    outline-offset: 5px;
+}
+
+
+/* =========================
+   RODAPÉ
+========================= */
+
+footer {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
